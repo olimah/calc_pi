@@ -1,0 +1,52 @@
+#!/usr/libexec/platform-python
+
+#
+# Calculate an approximate value of pi.
+#
+# Copyright (c) 2025 Oliver Mahmoudi
+#
+
+import math
+import sys
+
+def usage():
+	print("usage: calc_pi [ -h | --help | -v | --verbose ]")
+	print()
+	print("The following options are understood:")
+	print("  -h, --help\t\tprint this help and exit")
+	print("  -v, --verbose\t\tembed the number in an actual sentence")
+
+verbose = False
+steps = 100000000
+width = 2/steps
+x = -1
+area = 0
+
+if len(sys.argv) > 2:
+	usage()
+	sys.exit(1)
+
+if len(sys.argv) == 2:
+	if sys.argv[1] == "-h" or sys.argv[1] == "--help":
+		usage()
+		sys.exit(0)
+	elif sys.argv[1] == "-v" or sys.argv[1] == "--verbose":
+		verbose = True
+	else:
+		print(f"unknown argument: {sys.argv[1]}")
+		usage()
+		sys.exit(1)
+
+for i in range(steps):	
+	y = math.sqrt(1 - math.pow(x, 2))
+	x = x + width
+	area = area + y * width
+
+pi = 2 * area
+
+if verbose:
+	print(f"pi has an approximate value of: {pi}")
+else:
+	print(f"{pi}")
+
+sys.exit(0)
